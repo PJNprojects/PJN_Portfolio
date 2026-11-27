@@ -26,6 +26,7 @@ export const site = {
     { label: 'Projects', href: '#projects' },
     { label: 'Process', href: '#process' },
     { label: 'About', href: '#about' },
+    { label: 'Help', href: '#help' },
   ],
   cta: { label: 'Start a project', href: '#brief' },
   // Add { label: 'LinkedIn', href: 'https://…' } here when the pages exist. Empty means no links are shown.

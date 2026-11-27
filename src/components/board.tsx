@@ -99,7 +99,7 @@ export function Traces({ seed, fill = 0.6, live = false }: { seed: number; fill?
       // Running text keeps copper out from under it; headings and parts may sit over traces.
       const origin = host.getBoundingClientRect();
       // On a phone there is no room to spare, so headings and labels keep clear as well.
-      const text = 'p:not(.silk), li, .channels, .pinout, .builder, .tft, .project-status, .foot-mark, .foot-legal' + (host.clientWidth < 760 ? ', h1, h2, .silk' : '');
+      const text = 'p:not(.silk), li, .channels, .pinout, .builder, .tft, .project-status, .foot-mark, .foot-legal, .faq-groups' + (host.clientWidth < 760 ? ', h1, h2, .silk' : '');
       const boxes = Array.from(host.querySelectorAll(text)).map((el): Box => {
         const b = el.getBoundingClientRect();
         return [Math.round((b.left - origin.left) / 20) * 20, Math.round((b.top - origin.top) / 20) * 20, Math.round(b.width / 20) * 20, Math.round(b.height / 20) * 20];

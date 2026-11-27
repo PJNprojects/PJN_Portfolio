@@ -28,3 +28,47 @@ export async function saveBrief(data: { have: string; needs: string[]; line: str
   });
   return true;
 }
+
+// ---- help assistant (Firebase AI Logic, Gemini Developer API)
+
+// The model can be changed without touching code: set VITE_GEMINI_MODEL in .env.
+const MODEL = (import.meta.env.VITE_GEMINI_MODEL as string | undefined) || 'gemini-3.5-flash-lite';
+// App Check keeps other sites and scripts from spending the project's quota. Optional, strongly advised.
+const RECAPTCHA_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
+
+type Session = { sendMessageStream(text: string): Promise<{ stream: AsyncIterable<{ text(): string }> }> };
+let session: Promise<Session> | null = null;
+
+async function startSession(instruction: string): Promise<Session> {
+  const app = await firebaseApp();
+  if (RECAPTCHA_KEY) {
+    const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import('firebase/app-check');
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY), isTokenAutoRefreshEnabled: true });
+  }
+  const { getAI, getGenerativeModel, GoogleAIBackend } = await import('firebase/ai');
+  const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
+    model: MODEL,
+    systemInstruction: instruction,
+    generationConfig: { maxOutputTokens: 300, temperature: 0.2 },
+  });
+  return model.startChat();
+}
+
+/**
+ * Ask the assistant one question in the visitor's running conversation. `onText` receives the
+ * answer as it is written. Throws when Firebase is not configured or the model cannot be reached;
+ * the caller then falls back to the FAQ.
+ */
+export async function askAssistant(question: string, instruction: string, onText: (soFar: string) => void): Promise<string> {
+  if (!hasFirebase) throw new Error('Firebase is not configured');
+  session ??= startSession(instruction);
+  let chat: Session;
+  try { chat = await session; } catch (e) { session = null; throw e; }
+  const result = await chat.sendMessageStream(question);
+  let answer = '';
+  for await (const chunk of result.stream) {
+    answer += chunk.text();
+    if (answer) onText(answer);
+  }
+  return answer;
+}

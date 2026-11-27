@@ -5,6 +5,7 @@ import Marquee from '../components/Marquee';
 import Tuner from '../components/Tuner';
 import Process from '../components/Process';
 import About from '../components/About';
+import Faq from '../components/Faq';
 import Brief from '../components/Brief';
 import Footer from '../components/Footer';
 import { startSmoothScroll, scrollTo } from '../lib/scroll';
@@ -27,6 +28,7 @@ export default function Home() {
         <Tuner />
         <Process />
         <About />
+        <Faq />
         <Brief />
       </main>
       <Footer />

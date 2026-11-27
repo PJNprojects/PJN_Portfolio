@@ -12,6 +12,6 @@ const stub = fileURLToPath(new URL('./src/lib/firebase-stub.ts', import.meta.url
 export default defineConfig(({ mode }) => ({
   base: mode === 'preview' ? './' : '/',
   plugins: [react(), ...(mode === 'preview' ? [viteSingleFile()] : [])],
-  resolve: mode === 'preview' ? { alias: { 'firebase/app': stub, 'firebase/auth': stub, 'firebase/firestore': stub } } : {},
+  resolve: mode === 'preview' ? { alias: { 'firebase/app': stub, 'firebase/auth': stub, 'firebase/firestore': stub, 'firebase/ai': stub, 'firebase/app-check': stub } } : {},
   build: mode === 'preview' ? { outDir: 'dist-preview' } : { outDir: 'dist', sourcemap: false },
 }));

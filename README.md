@@ -81,6 +81,23 @@ address in `index.html` absolute so link previews show the picture.
 `netlify.toml` and `public/_redirects` are still here, so the same repo also deploys on Netlify
 or Cloudflare Pages if needed.
 
+## Help section and assistant
+
+`src/content/faq.ts` holds every question and answer. The help section on the home page, the quick
+questions in the chat and the assistant's instructions are all built from that one list, so an
+answer is edited in one place.
+
+The chat in the corner (`src/components/Chat.tsx`) works in two modes:
+
+- **Without Firebase keys** it picks the closest FAQ answer by matching words. No AI, no cost.
+- **With Firebase AI Logic** a Gemini model answers, told to use the FAQ only and to send anything
+  else to WhatsApp or email. If the model cannot be reached it falls back to the first mode.
+
+To switch the AI on: Firebase console → AI Logic → Get started → **Gemini Developer API**; fill
+the `VITE_FIREBASE_*` values in `.env`; rebuild and deploy. Before sharing the address widely, also
+set up App Check (reCAPTCHA Enterprise) and put the site key in `VITE_RECAPTCHA_SITE_KEY`, and set
+a per-user rate limit in the AI Logic console. The model name is `VITE_GEMINI_MODEL`.
+
 ## Contact channels
 
 The brief can be sent on WhatsApp (click-to-chat to `site.phone` in `site.ts`, with the brief

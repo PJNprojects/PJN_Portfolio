@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import { resetScroll } from './lib/scroll';
+import Chat from './components/Chat';
 
 const Markwave = lazy(() => import('./pages/Markwave'));
 const Portal = lazy(() => import('./pages/Portal'));
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/portal" element={<Suspense fallback={null}><Portal /></Suspense>} />
         <Route path="*" element={<Home />} />
       </Routes>
+      <Chat />
     </>
   );
 }
