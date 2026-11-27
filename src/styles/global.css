@@ -544,7 +544,6 @@ mark { background: var(--accent); color: var(--accent-ink); padding: 0 .16em; bo
 .desk-panel input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--chip); color: var(--silk); font-size: 1rem; }
 .desk-panel input::placeholder { color: #98a2ae; opacity: 1; }
 .desk-panel form .btn[disabled] { opacity: .5; cursor: default; }
-.desk-note { padding: 0 14px 10px; background: var(--chip-2); font-size: 11px; line-height: 1.3; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .desk-panel { animation: none; } .faq-body, .faq-body > p { transition: none; } }
 @media (max-width: 1080px) {
   .faq-head { display: block; }

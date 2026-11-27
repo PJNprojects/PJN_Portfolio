@@ -49,7 +49,6 @@ async function startSession(instruction: string): Promise<Session> {
   const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
     model: MODEL,
     systemInstruction: instruction,
-    generationConfig: { maxOutputTokens: 300, temperature: 0.2 },
   });
   return model.startChat();
 }

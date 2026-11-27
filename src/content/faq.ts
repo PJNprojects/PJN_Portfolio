@@ -145,7 +145,6 @@ export const chat = {
   // Used when a question is outside the FAQ, and as the assistant's own fallback line.
   unknown: `I don’t have details on that. Please message us on WhatsApp ${site.phoneShown} or email ${site.email}.`,
   limit: `That is a lot of questions for one visit. For anything more, WhatsApp ${site.phoneShown} or email ${site.email}.`,
-  note: 'An automated assistant. It answers only from the questions on this page.',
   maxQuestions: 20,
   maxLength: 300,
 };

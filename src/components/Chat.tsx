@@ -54,7 +54,9 @@ export default function Chat() {
       if (!hasFirebase) throw new Error('assistant not configured');
       const answer = await askAssistant(q, instruction, setLast);
       setLast(answer.trim() || chat.unknown);
-    } catch {
+    } catch (error) {
+      // Say why in the console, so a setup problem (model name, App Check, quota) can be read off.
+      if (hasFirebase) console.warn('Help assistant fell back to the FAQ:', error);
       setLast(localAnswer(q));
     } finally {
       setBusy(false);
@@ -89,7 +91,6 @@ export default function Chat() {
               autoComplete="off" onChange={(e) => setText(e.target.value)} />
             <button type="submit" className="btn btn-small" disabled={busy || !text.trim()}>{chat.send}</button>
           </form>
-          <p className="desk-note">{chat.note}</p>
         </section>
       )}
 
