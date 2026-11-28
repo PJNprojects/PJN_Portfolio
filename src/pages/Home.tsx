@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Nav from '../components/Nav';
 import Hero from '../components/Hero';
 import Marquee from '../components/Marquee';
+import Make from '../components/Make';
 import Tuner from '../components/Tuner';
 import Process from '../components/Process';
 import About from '../components/About';
@@ -25,6 +26,7 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <Make />
         <Tuner />
         <Process />
         <About />

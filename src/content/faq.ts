@@ -20,7 +20,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
         q: 'What does Panchajanyam do?',
         k: 'service services offer company about pjn work',
         chip: 'What do you do?',
-        a: 'We are an embedded engineering studio. You bring an idea for a device; we design the circuit board, write the firmware, build the enclosure and get it made. You end up holding a working device.',
+        a: 'We are a product engineering studio. You bring an idea; we design the electronics, model the parts in 3D, make them by printing, casting and metal or rubber fabrication, and get the product made.',
       },
       {
         q: 'Who is this for?',
@@ -31,7 +31,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
         q: 'What have you built so far?',
         k: 'portfolio project projects example previous past work markwave collar buffalo livestock made',
         chip: 'What have you built?',
-        a: 'A livestock health collar for Markwave: our own circuit board, firmware, a 3D-printed enclosure and a counterweight, built from the first schematic. It is a working prototype in its final phase. On the home page, tune the dial to 133.33 kHz to open the project.',
+        a: 'Our first client project is an electronic device built from scratch: our own circuit board and firmware, a printed enclosure and metal parts. It is a working prototype in its final phase. On the home page, tune the dial to 133.33 kHz to open it.',
       },
       {
         q: 'Where are you based?',
@@ -97,6 +97,26 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
         a: 'Yes. We model the case around the board and 3D-print it in PLA or ABS. For small batches we use vacuum casting, and we prepare designs for injection moulding when the quantity calls for it.',
       },
       {
+        q: 'Do you do 3D printing and resin printing?',
+        k: 'fdm filament sla resin print printer prototype pla abs',
+        a: 'Yes. We print in filament (PLA and ABS) for prototypes and working parts, and in resin where fine detail and a smooth surface matter.',
+      },
+      {
+        q: 'Can you make a 3D model from my sketch?',
+        k: 'cad model modelling modeling design drawing stl step sketch sample',
+        a: 'Yes. We model parts and enclosures from scratch, from a sketch, a sample or a description, ready to print, cast or mould.',
+      },
+      {
+        q: 'Do you make metal or rubber parts?',
+        k: 'metal steel aluminium fabricate fabrication rubber silicone gasket seal bracket weight',
+        a: 'Yes. We fabricate metal and rubber parts to the design, alongside the printed and cast parts.',
+      },
+      {
+        q: 'Do I need an electronics project to work with you?',
+        k: 'only mechanical non electronic without just part printing',
+        a: 'No. You can come for a single part: a 3D model, a print, or a metal or rubber part.',
+      },
+      {
         q: 'Can you handle production?',
         k: 'manufacture manufacturing batch quantity mass volume units produce moulding molding casting',
         a: 'Small batches, yes: cast parts, metal fittings and parts sourced from distributors we already work with. For large volumes we prepare the design for injection moulding.',
@@ -150,7 +170,7 @@ export const chat = {
 };
 
 /** What the model is told: who it is, the rules, and the FAQ as its only source. */
-export const instruction = `You are the help assistant on the website of ${site.name}, an embedded engineering studio in India.
+export const instruction = `You are the help assistant on the website of ${site.name}, a product engineering studio in India.
 
 RULES
 - Answer only from the FAQ below. Do not add facts, prices, dates, guarantees or policies that are not written there.

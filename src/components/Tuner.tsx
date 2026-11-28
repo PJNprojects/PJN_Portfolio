@@ -40,6 +40,8 @@ export default function Tuner() {
   const [opening, setOpening] = useState<string | null>(null);
   const [unlocked, setUnlocked] = useState<string[]>(readUnlocked);
   const sweep = useRef(0);
+  const controls = useRef<HTMLDivElement>(null);
+  const dial = useRef<HTMLDivElement>(null);
 
   // The strongest station at this frequency decides what the scope shows.
   const best = projects.reduce((a, b) => (response(freq, b.khz) > response(freq, a.khz) ? b : a));
@@ -157,6 +159,36 @@ export default function Tuner() {
     e.preventDefault();
   };
 
+  // ---- the dial: press or drag anywhere along it
+  const dialTo = (e: React.PointerEvent) => {
+    const r = dial.current?.getBoundingClientRect();
+    if (r) tune(F_MIN + ((e.clientX - r.left) / r.width) * (F_MAX - F_MIN));
+  };
+  const dialDown = (e: React.PointerEvent) => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); dialTo(e); };
+  const dialMove = (e: React.PointerEvent) => { if (dragging && e.buttons) dialTo(e); };
+
+  // ---- the mouse wheel tunes while the pointer rests on the controls. A wheel movement that
+  // began as page scrolling is let through, so the page never gets stuck on the instrument.
+  useEffect(() => {
+    const el = controls.current;
+    if (!el) return;
+    let pageWheel = 0;
+    const page = (e: WheelEvent) => { if (!el.contains(e.target as Node)) pageWheel = performance.now(); };
+    const wheel = (e: WheelEvent) => {
+      const now = performance.now();
+      if (now - pageWheel < 450) { pageWheel = now; return; }
+      e.preventDefault();
+      e.stopPropagation();
+      const notch = Math.sign(e.deltaY || e.deltaX) * (e.shiftKey ? 0.05 : 0.3);
+      cancelAnimationFrame(sweep.current);
+      setOpening(null);
+      setFreq((f) => clamp(Math.round((f - notch) * 100) / 100));
+    };
+    window.addEventListener('wheel', page, { passive: true, capture: true });
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => { window.removeEventListener('wheel', page, { capture: true }); el.removeEventListener('wheel', wheel); };
+  }, []);
+
   // ---- auto-tune: sweep to the nearest project nobody has opened yet
   const auto = () => {
     const goal = (projects.find((p) => !unlocked.includes(p.id)) ?? projects[0]).khz;
@@ -179,7 +211,6 @@ export default function Tuner() {
   const turn = ((freq - F_MIN) / (F_MAX - F_MIN)) * 270 - 135;
   const ticks = [];
   for (let f = F_MIN; f <= F_MAX; f += 5) ticks.push(f);
-  const opened = projects.find((p) => p.id === opening);
 
   return (
     <section className="tune board" id="projects">
@@ -193,13 +224,13 @@ export default function Tuner() {
           <div className="channels">
             <h3>{tuner.channelsTitle}</h3>
             <ol>
-              {projects.map((p) => {
+              {projects.map((p, n) => {
                 const isOpen = unlocked.includes(p.id);
                 return (
                   <li key={p.id} className={isOpen ? 'is-open' : ''}>
                     <i className={'led' + (isOpen ? ' on' : '')} aria-hidden="true" />
-                    <span className="ch-name">{p.name}</span>
-                    <span className="ch-what">{p.khz.toFixed(2)} {tuner.unit} · {p.what}</span>
+                    <span className="ch-name">{isOpen ? p.name : `${tuner.channel} ${n + 1}`}</span>
+                    <span className="ch-what">{p.khz.toFixed(2)} {tuner.unit} · {isOpen ? p.what : tuner.hidden}</span>
                     {isOpen
                       ? <Link className="ch-go" to={p.path}>{tuner.open}</Link>
                       : <span className="ch-go is-locked">{tuner.locked}</span>}
@@ -220,21 +251,22 @@ export default function Tuner() {
           <div className="rig-scope">
             <canvas ref={canvas} aria-hidden="true" />
             <p className="rig-state" role="status">
-              {state === 'opening' ? `${tuner.states.opening} ${opened?.name ?? ''}` : tuner.states[state]}
+              {tuner.states[state]}
               {state === 'opening' && <i className="rig-progress" aria-hidden="true" />}
             </p>
           </div>
 
-          <div className="rig-dial" aria-hidden="true">
-            <div className="rig-scale">
+          <div ref={controls} className="rig-controls">
+          <div className="rig-dial" aria-hidden="true" onPointerDown={dialDown} onPointerMove={dialMove} onPointerUp={onUp} onPointerCancel={onUp}>
+            <div className="rig-scale" ref={dial}>
             {ticks.map((f) => (
               <span key={f} className={'tick' + (f % 10 === 0 ? ' major' : '')} style={{ left: at(f) }}>
                 {f % 10 === 0 && <em>{f}</em>}
               </span>
             ))}
-            {projects.map((p) => (
+            {projects.map((p, n) => (
               <span key={p.id} className={'station' + (unlocked.includes(p.id) ? ' is-open' : '')} style={{ left: at(p.khz) }}>
-                <em>{p.name}</em>
+                <em>{unlocked.includes(p.id) ? p.name : `CH ${n + 1}`}</em>
               </span>
             ))}
             <span className="needle" style={{ left: at(freq) }} />
@@ -265,6 +297,7 @@ export default function Tuner() {
             </div>
 
             <button type="button" className="tact" onClick={auto}>{tuner.auto}</button>
+          </div>
           </div>
         </div>
       </div>
